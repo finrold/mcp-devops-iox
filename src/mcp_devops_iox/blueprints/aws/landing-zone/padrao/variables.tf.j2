@@ -1,0 +1,38 @@
+variable "nome_projeto" {
+  description = "Prefixo usado nos nomes dos recursos."
+  type        = string
+  default     = {{ nome_projeto | tojson }}
+}
+
+variable "regiao" {
+  description = "Região AWS onde os recursos são criados."
+  type        = string
+  default     = {{ regiao | tojson }}
+}
+
+variable "cidr_vpc" {
+  description = "CIDR da VPC."
+  type        = string
+  default     = {{ cidr_vpc | tojson }}
+}
+
+variable "zonas" {
+  description = "Zonas de disponibilidade, com uma subnet pública e uma privada em cada."
+  type        = list(string)
+  default     = {{ zonas | tojson }}
+}
+
+variable "tags_obrigatorias" {
+  description = "Tags obrigatórias aplicadas a todos os recursos."
+  type        = map(string)
+{% if tags_obrigatorias %}
+{% set largura = tags_obrigatorias.keys() | map('length') | max + 2 %}
+  default = {
+{% for chave, valor in tags_obrigatorias.items() %}
+    {{ ('"' ~ chave ~ '"').ljust(largura) }} = {{ valor | tojson }}
+{% endfor %}
+  }
+{% else %}
+  default     = {}
+{% endif %}
+}

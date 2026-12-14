@@ -1,0 +1,41 @@
+output "vpc_id" {
+  description = "ID da VPC."
+  value       = aws_vpc.this.id
+}
+
+output "vpc_cidr" {
+  description = "CIDR da VPC."
+  value       = aws_vpc.this.cidr_block
+}
+
+output "public_subnet_ids" {
+  description = "IDs das subnets públicas, na ordem das zonas."
+  value       = aws_subnet.public[*].id
+}
+
+output "private_subnet_ids" {
+  description = "IDs das subnets privadas, na ordem das zonas."
+  value       = aws_subnet.private[*].id
+}
+
+output "nat_gateway_id" {
+  description = "ID do NAT gateway."
+  value       = aws_nat_gateway.this.id
+}
+
+output "internet_gateway_id" {
+  description = "ID do internet gateway."
+  value       = aws_internet_gateway.this.id
+}
+{% if com_vpn %}
+
+output "vpn_gateway_id" {
+  description = "ID do virtual private gateway da VPN."
+  value       = aws_vpn_gateway.this.id
+}
+
+output "vpn_connection_id" {
+  description = "ID da conexão VPN site-to-site."
+  value       = aws_vpn_connection.this.id
+}
+{% endif %}

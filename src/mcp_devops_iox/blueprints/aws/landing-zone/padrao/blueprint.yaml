@@ -1,0 +1,44 @@
+name: landing-zone-padrao
+description: Landing Zone padrão IOX na AWS com VPC, subnets públicas e privadas em duas zonas, NAT, tags obrigatórias e VPN Site-to-Site opcional.
+parameters:
+  - name: nome_projeto
+    type: string
+    required: true
+    description: Nome do projeto, usado como prefixo na nomenclatura dos recursos.
+  - name: regiao
+    type: string
+    required: false
+    default: sa-east-1
+    description: Região AWS onde os recursos serão criados.
+  - name: cidr_vpc
+    type: string
+    required: false
+    default: 10.0.0.0/16
+    description: Bloco CIDR da VPC.
+  - name: zonas
+    type: list
+    required: false
+    default: ["sa-east-1a", "sa-east-1b"]
+    description: Lista de zonas de disponibilidade usadas pelas subnets.
+  - name: tags_obrigatorias
+    type: map
+    required: false
+    default: {}
+    description: Mapa de tags obrigatórias aplicadas a todos os recursos.
+  - name: com_vpn
+    type: bool
+    required: false
+    default: false
+    description: Gera vpn.tf com Virtual Private Gateway e VPN Site-to-Site.
+  - name: ip_publico_on_premise
+    type: string
+    required: false
+    default: ""
+    description: IP público do equipamento on-premise, usado quando com_vpn é verdadeiro.
+  - name: cidrs_on_premise
+    type: list
+    required: false
+    default: []
+    description: Lista de CIDRs da rede on-premise roteados pela VPN, usada quando com_vpn é verdadeiro.
+conditional_files:
+  vpn.tf.j2: com_vpn
